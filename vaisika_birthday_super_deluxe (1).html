@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce8">
+<title>A Little World Called VAISIKA ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--rose:#d8799b;--berry:#984a70;--ink:#684354;--pink:#ffeaf1;--paper:#fffdfa;--line:#f0c6d5;--blue:#dcecff;--gold:#c6a16d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff4f7;background-image:radial-gradient(#edbfd0 1px,transparent 1px);background-size:22px 22px}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:9px;background:#fffaf2ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;font-size:11px;padding:7px 10px;border-radius:99px}nav a:hover{background:#ffe4ed}
+.hero{min-height:96vh;display:grid;place-items:center;text-align:center;padding:25px 14px;background:linear-gradient(135deg,#ffe5efed,#fff8f0ed)}
+.cover{max-width:790px;width:100%;padding:clamp(28px,6vw,68px) 22px;background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:0 22px 65px #9a4c6d20;position:relative;overflow:hidden}
+.cover:before,.cover:after{content:'✿';position:absolute;font-size:74px;color:#efb7ca;opacity:.5}.cover:before{left:15px;top:4px}.cover:after{right:15px;bottom:3px}
+.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose)}h1{font:600 clamp(3rem,10vw,6.4rem)/.98 'Playfair Display',serif;color:var(--berry);margin:23px 0 16px}h2{font:500 clamp(2rem,6vw,3rem) 'Playfair Display',serif;color:var(--berry);margin:0 0 12px}h3{font:500 1.35rem 'Playfair Display',serif;color:var(--berry);margin:8px 0}
+p{line-height:1.8}.lead{max-width:590px;margin:0 auto 22px;font-size:1.04rem}.btn{border:0;background:var(--rose);color:white;padding:13px 22px;border-radius:99px;box-shadow:0 5px 0 #b85e80;transition:.2s}.btn:hover{transform:translateY(-2px)}.softbtn{border:1px solid #e4a9bf;background:#fff4f7;color:var(--berry);padding:10px 15px;border-radius:99px}
+main{max-width:1050px;margin:auto;padding:24px 16px 70px}.section{background:#fffdfbee;border:1px solid var(--line);border-radius:23px;padding:clamp(22px,4vw,40px);margin:24px 0;box-shadow:0 12px 32px #9b526b0c;scroll-margin-top:90px}.center{text-align:center}.tag{display:inline-block;background:#ffe5ee;color:#a45175;padding:6px 11px;border-radius:99px;font-size:10px;letter-spacing:.1em;margin:3px}.small{font-size:.84rem;color:#987184}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-top:18px}.tile{background:#fff1f5;border:1px dashed #e5afc2;border-radius:17px;padding:17px;line-height:1.7}.blue{background:#eff6ff;border-color:#c8dbf2}.timeline{border-left:2px solid #edbfd0;margin:22px 0 0 10px;padding-left:22px}.event{position:relative;margin:0 0 20px}.event:before{content:'♡';position:absolute;left:-34px;background:#fff;color:#ce7898;font-size:18px}
+.scrapbook{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:20px}.polaroid{background:white;padding:11px 11px 15px;box-shadow:0 6px 20px #89516a20;transform:rotate(var(--r));text-align:center}.frame{height:165px;background:linear-gradient(145deg,#ffe5ed,#f5c5d5);display:grid;place-items:center;font-size:2.7rem;overflow:hidden}.frame img{width:100%;height:100%;object-fit:cover}.polaroid p{margin:8px 0 2px}.polaroid input{width:100%;font-size:11px}.letter{display:none;background:#fff1f5;border:1px solid #efc5d4;border-radius:17px;padding:22px;line-height:1.9;text-align:left;max-width:730px;margin:16px auto}.letter.open{display:block;animation:fade .3s}.envelope{font-size:4rem;border:0;background:transparent}.answer{background:#fff0f5;border-radius:15px;padding:15px;margin:15px auto;max-width:650px;line-height:1.7}.hidden{display:none!important}
+.question{background:#fff7fa;border:1px solid #f0d0dc;padding:15px;border-radius:15px;margin:12px 0}.question label{display:block;font-weight:600;margin-bottom:8px}.question input,.question textarea,.question select{width:100%;padding:11px;border:1px solid #e6bdcc;border-radius:10px;background:white;color:var(--ink)}textarea{min-height:75px;resize:vertical}
+.quiz-options{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.quiz-options button{border:1px solid #e8b4c7;background:#fff3f7;border-radius:99px;padding:9px 13px;color:var(--berry)}.quiz-options button:hover{background:#ffe1eb}
+.progress{height:8px;background:#f8dce6;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:var(--rose);transition:.3s}
+footer{text-align:center;padding:28px 12px;color:#a45d7c}.star{color:var(--gold)}.divider{text-align:center;color:#d98baa;letter-spacing:10px;margin:15px}
+@media(max-width:540px){nav{gap:1px}nav a{font-size:10px;padding:6px 7px}.section{margin:17px 0}.frame{height:145px}}
+</style>
+</head>
+<body>
+<header class="hero" id="top"><div class="cover">
+<div style="font-size:30px">🎀 ✧ 🌷 ✧ 🦋 ✧ 🎀</div><div class="eyebrow">a whole website made just for one special girl</div>
+<h1>A Little World<br>Called VAISIKA</h1>
+<p class="lead">Not just a birthday wish. A little universe of friendship, memories, letters, favourite things, silly games and surprises — all with your name on it.</p>
+<span class="tag">DECEMBER 20</span><span class="tag">BIRTHDAY GIRL</span><span class="tag">3 YEARS OF FRIENDSHIP</span>
+<p><button class="btn" onclick="document.getElementById('welcome').scrollIntoView()">ENTER YOUR LITTLE WORLD ♡</button></p>
+<div class="small">turn the pages slowly… there are surprises waiting 💌</div>
+</div></header>
+<nav>
+<a href="#welcome">Welcome</a><a href="#story">Our story</a><a href="#vaisika">Vaisika</a><a href="#favourites">Favourites</a><a href="#swetha">Swetha</a><a href="#lakshuu">Lakshuu</a><a href="#letters">Letters</a><a href="#memories">Photos</a><a href="#three-years">3 years</a><a href="#likes">Likes</a><a href="#little-things">Little things</a><a href="#quiz">Quiz</a><a href="#year">This year</a><a href="#promise">For you</a><a href="#promise">For you</a><a href="#twist">Secret twist</a><a href="#surprise">Birthday surprise</a>
+</nav>
+<main>
+<section class="section center" id="welcome"><span class="tag">01 · THE BIG DAY</span><h2>Happiest Birthday, Vaisika! 🎂</h2>
+<p class="lead">Today is your day. I hope you feel celebrated, appreciated, understood and surrounded by all the little things that make you happy. You deserve a year full of peaceful days, loud laughter, exciting plans and beautiful memories.</p><div class="divider">♡ ✿ ♡ ✿ ♡</div>
+<div class="grid"><div class="tile">🎂 <b>Birthday mood</b><br>Extra cake. Extra pictures. Extra happiness.</div><div class="tile">💙 <b>Your colour</b><br>A little blue touch, because blue belongs in your world.</div><div class="tile">✨ <b>Your year</b><br>May this chapter be one of your favourites.</div></div></section>
+
+<section class="section" id="story"><span class="tag">02 · THE FRIENDSHIP CHRONICLES</span><h2>Three years of us 🫶</h2>
+<p>Three years may sound like just a number, but it holds so many conversations, random laughs, little misunderstandings, caring moments and memories. Not every day has to be perfect for a friendship to be meaningful. The best part is having a story that keeps growing.</p>
+<div class="timeline"><div class="event"><h3>Chapter 1 · The beginning 🌷</h3><p>Two people, a new friendship and the start of a story neither of us could have planned.</p></div><div class="event"><h3>Chapter 2 · The inside jokes 😂</h3><p>Those random conversations that become funny memories — even when nobody else understands them.</p></div><div class="event"><h3>Chapter 3 · The real moments 💗</h3><p>Being there for each other when days are difficult matters more than perfect words.</p></div><div class="event"><h3>Chapter 4 · Still writing ✨</h3><p>More birthdays, more photos, more adventures and more pages waiting for us.</p></div></div></section>
+
+
+<section class="section" id="three-years"><span class="tag">03 · THREE YEARS OF FRIENDSHIP</span><h2>3 years. So many little chapters. 💗</h2>
+<p>Three years of knowing each other means there are memories that would take a whole book to write down. The funny conversations, the unexpected moments, the times we understood each other without explaining too much, and even the days when things weren't perfect — all of them are part of our friendship story.</p>
+<div class="grid">
+<div class="tile"><h3>Year one 🌱</h3><p>The beginning of a friendship and the first little memories that started everything.</p></div>
+<div class="tile"><h3>Year two 🌷</h3><p>More comfort, more conversations, more inside jokes and more stories to remember.</p></div>
+<div class="tile"><h3>Year three 🦋</h3><p>A friendship with its own history — still learning, growing and making new memories.</p></div>
+</div>
+<div class="answer center"><b>Our friendship isn't measured by perfect days.</b><br>It's made of real moments, care, honesty, laughter and choosing kindness even after misunderstandings. ♡</div>
+</section>
+
+<section class="section" id="likes"><span class="tag">04 · THE VAISIKA LIKES LIST</span><h2>Things that make you say “that's so me!” 💙</h2>
+<p>A little collection of your known favourites, all gathered in one place.</p>
+<div class="grid">
+<div class="tile blue center"><div style="font-size:42px">💙</div><h3>Favourite colour</h3><p>BLUE — your signature shade.</p></div>
+<div class="tile center"><div style="font-size:42px">🚙</div><h3>Dream ride</h3><p>THAR — big dream energy.</p></div>
+<div class="tile blue center"><div style="font-size:42px">🏍️</div><h3>Bike favourite</h3><p>YAMAHA MT-15.</p></div>
+<div class="tile center"><div style="font-size:42px">🍛</div><h3>Food love</h3><p>Biryani deserves a whole celebration.</p></div>
+<div class="tile center"><div style="font-size:42px">🫓</div><h3>Comfort food</h3><p>Chapathi time!</p></div>
+<div class="tile blue center"><div style="font-size:42px">🔢</div><h3>Favourite numbers</h3><p>6 and 7 — the special pair.</p></div>
+<div class="tile center"><div style="font-size:42px">✨</div><h3>Special mention</h3><p>R Square — VIP entry on this page.</p></div>
+<div class="tile center"><div style="font-size:42px">👭</div><h3>Your people</h3><p>Best friends, Anna, Akka and the people close to your heart.</p></div>
+</div>
+</section>
+
+<section class="section" id="little-things"><span class="tag">05 · LITTLE THINGS ABOUT YOU</span><h2>The tiny details make the big picture 🌸</h2>
+<div class="grid">
+<div class="tile">🎀 <b>Your birthday energy</b><br>A day for pretty pictures, good food and lots of smiles.</div>
+<div class="tile">💬 <b>Your favourite conversations</b><br>The ones where you can be completely yourself.</div>
+<div class="tile">🫶 <b>Your comfort circle</b><br>The people who make you feel safe, heard and appreciated.</div>
+<div class="tile">🌈 <b>Your dream days</b><br>Days full of good news, favourite people and plans that work out.</div>
+<div class="tile">📸 <b>Your memory collection</b><br>Little moments that become stories you tell again and again.</div>
+<div class="tile">🦋 <b>Your next version</b><br>More confidence, more courage and more things to be proud of.</div>
+</div>
+</section>
+
+<section class="section" id="promise"><span class="tag">12 · A LITTLE FRIENDSHIP PROMISE</span><h2>You don't have to pretend everything is okay. 💌</h2>
+<p>Vaisika, I hope you always feel that you can talk to me honestly — about happy things, silly things, worries, confusing days or anything you feel comfortable sharing. You don't need to find perfect words, and you don't have to share before you're ready. I'll do my best to listen, understand and be kind, not judge you.</p>
+<p>And if something ever feels too big to handle alone, I hope you also reach out to someone you trust who can support you. You deserve care from the people around you.</p>
+<div class="answer center"><b>My little promise:</b><br>I'll make space for your stories, celebrate your wins, respect your feelings and remind you that you matter. One conversation at a time. ♡</div>
+</section>
+
+<section class="section center" id="twist"><span class="tag">13 · WAIT… YOU THOUGHT IT WAS OVER?</span><h2>There's one last page hidden here… 👀</h2>
+<p>Scroll this far and you deserve a secret. Tap below when you're ready.</p>
+<button class="btn" onclick="document.getElementById('secretNote').classList.toggle('hidden')">Unlock the final little twist 🎀</button>
+<div class="answer hidden" id="secretNote"><div style="font-size:42px">💗 🗝️ 💗</div><h2 style="font-size:2rem">THE REAL GIFT IS THIS…</h2>
+<p>Out of all the things I could give you, I wanted to give you a place where your favourite things, your memories and your story all have a little home.</p>
+<p>And if you ever want to tell me something — a tiny win, a big dream, a random thought or a difficult day — you can. I'll listen with care, at your pace. You are important, Vaisika, and I hope this birthday reminds you how many good things you bring into the lives around you.</p>
+<p><b>Not the end of our story. Just another page. ♡</b></p>
+<div style="font-size:30px">🎀 🌷 💙 🦋 ✨</div></div>
+</section>
+
+<section class="section" id="vaisika"><span class="tag">03 · THE VAISIKA FILES</span><h2>One girl. A whole vibe. 🎀</h2>
+<p>Here are a few things that make this page feel like yours. Some are your known favourites; the rest are little compliments from your friend.</p>
+<div class="grid">
+<div class="tile">💙 <b>Signature colour</b><br>BLUE — cool, calm and totally your corner.</div>
+<div class="tile">🔢 <b>Lucky numbers</b><br>6 & 7 — your little number duo.</div>
+<div class="tile">🍛 <b>Food mood</b><br>Biryani and chapathi deserve their own celebration.</div>
+<div class="tile">🚙 <b>Dream ride energy</b><br>Thar — bold, adventurous and unmistakable.</div>
+<div class="tile">🏍️ <b>Two-wheel favourite</b><br>MT-15 gets a special spot in this scrapbook.</div>
+<div class="tile">⭐ <b>Your people</b><br>Best friends, Anna, Akka — the bonds you treasure.</div>
+<div class="tile">💫 <b>Mystery favourite</b><br>R Square — leaving this one with its own VIP page.</div>
+<div class="tile">🌷 <b>Your special quality</b><br>The way you care about your people and the memories you make.</div>
+</div></section>
+
+<section class="section" id="favourites"><span class="tag">04 · THE VAISIKA FAN CLUB</span><h2>Your favourites shelf 💙</h2><p class="small">A mini moodboard of things you love.</p>
+<div class="grid">
+<div class="tile blue center"><div style="font-size:45px">🚙</div><h3>THAR</h3><p>Four wheels, big dream energy.</p></div>
+<div class="tile blue center"><div style="font-size:45px">🏍️</div><h3>MT-15</h3><p>Two-wheel favourite on display.</p></div>
+<div class="tile center"><div style="font-size:45px">🍛</div><h3>BIRYANI</h3><p>A birthday menu essential.</p></div>
+<div class="tile center"><div style="font-size:45px">🫓</div><h3>CHAPATHI</h3><p>Comfort-food corner.</p></div>
+<div class="tile blue center"><div style="font-size:45px">💙</div><h3>BLUE</h3><p>Your colour gets the spotlight.</p></div>
+<div class="tile center"><div style="font-size:45px">✨</div><h3>R SQUARE</h3><p>A special mention in your favourites list.</p></div>
+</div></section>
+
+<section class="section" id="swetha"><span class="tag">05 · YOUR PEOPLE</span><h2>Special mention: Swetha 💞</h2>
+<div class="tile"><h3>To Swetha, the uyir bestie 🫶</h3><p>Every girl deserves people who make her feel understood, supported and included. Swetha has a special place in your world as your uyir bestie. Here's to the friendship, the memories, the laughs and all the little things only best friends understand.</p><p class="small">A little friendship corner, made for the bond you share.</p></div>
+<div class="divider">♡ ♡ ♡</div><p class="center">And to all the people you call your own — Anna, Akka, besties and your favourite circle — may those bonds keep bringing you happiness.</p></section>
+
+<section class="section" id="lakshuu"><span class="tag">06 · HOW WELL DO YOU KNOW LAKSHUU?</span><h2>A page about me, for you 💌</h2><p>Vaisika, this is your chance to see how much you know about the person who made this little website!</p>
+<div class="grid"><div class="tile">🎨 <b>My creative side</b><br>I enjoy drawing, dancing, singing and making creative things.</div><div class="tile">📚 <b>My future dreams</b><br>I dream of a successful, high-paying career. CA has been one of the paths I've explored.</div><div class="tile">😂 <b>My close-friend mode</b><br>I can be funny and silly with the people I'm comfortable with.</div><div class="tile">🎀 <b>My scrapbook side</b><br>I love making personal gifts, magazines, edits and surprises for friends.</div><div class="tile">🔢 <b>My favourite numbers</b><br>9 and 10 have a little place in my favourites.</div><div class="tile">💗 <b>Why this page exists</b><br>Because I wanted your birthday gift to feel personal, not ordinary.</div></div>
+</section>
+
+<section class="section" id="letters"><span class="tag">07 · OPEN WHEN YOU NEED A SMILE</span><h2>Letters for different days 💌</h2><p>Choose an envelope. Each one has a different note for you.</p>
+<div class="grid">
+<div class="tile center"><div style="font-size:36px">💌</div><h3>Birthday letter</h3><button class="softbtn" onclick="openLetter('bday')">Open letter</button></div>
+<div class="tile center"><div style="font-size:36px">🌧️</div><h3>Read on a hard day</h3><button class="softbtn" onclick="openLetter('hard')">Open letter</button></div>
+<div class="tile center"><div style="font-size:36px">😂</div><h3>When you miss our fun</h3><button class="softbtn" onclick="openLetter('fun')">Open letter</button></div>
+<div class="tile center"><div style="font-size:36px">🌟</div><h3>When you need confidence</h3><button class="softbtn" onclick="openLetter('conf')">Open letter</button></div>
+<div class="tile center"><div style="font-size:36px">🫶</div><h3>A thank-you note</h3><button class="softbtn" onclick="openLetter('thanks')">Open letter</button></div>
+<div class="tile center"><div style="font-size:36px">🌷</div><h3>For our future selves</h3><button class="softbtn" onclick="openLetter('future')">Open letter</button></div>
+</div><div class="letter" id="letterBox"></div></section>
+
+<section class="section" id="memories"><span class="tag">08 · THE PHOTO ALBUM</span><h2>Our memories, our little museum 📸</h2><p>You do not have to add photos if you don't want to. The scrapbook is already complete with cute placeholders. If you feel like adding pictures, use these simple upload buttons; previews show only on your device until you add image files to GitHub too.</p>
+<div class="scrapbook"><div class="polaroid" style="--r:-2deg"><div class="frame" id="p1">🌷</div><p>Our favourite memory</p><input type="file" accept="image/*" onchange="preview(this,'p1')"></div><div class="polaroid" style="--r:2deg"><div class="frame" id="p2">📸</div><p>One silly moment</p><input type="file" accept="image/*" onchange="preview(this,'p2')"></div><div class="polaroid" style="--r:-1deg"><div class="frame" id="p3">💙</div><p>A day to remember</p><input type="file" accept="image/*" onchange="preview(this,'p3')"></div><div class="polaroid" style="--r:1deg"><div class="frame" id="p4">🎀</div><p>Just us being us</p><input type="file" accept="image/*" onchange="preview(this,'p4')"></div></div></section>
+
+<section class="section" id="quiz"><span class="tag">09 · THE BESTIE TEST</span><h2>How well do you know your bestie? 🎲</h2><p>Choose your answers — let's see your bestie score!</p>
+<div class="question"><label>1. What is Vaisika's favourite colour?</label><div class="quiz-options"><button onclick="quiz(this,0,false)">Pink</button><button onclick="quiz(this,0,true)">Blue 💙</button><button onclick="quiz(this,0,false)">Yellow</button></div></div>
+<div class="question"><label>2. Which ride is on her favourites list?</label><div class="quiz-options"><button onclick="quiz(this,1,true)">Thar 🚙</button><button onclick="quiz(this,1,false)">Bicycle</button><button onclick="quiz(this,1,false)">Scooter</button></div></div>
+<div class="question"><label>3. Which two numbers are her favourites?</label><div class="quiz-options"><button onclick="quiz(this,2,false)">2 & 4</button><button onclick="quiz(this,2,true)">6 & 7</button><button onclick="quiz(this,2,false)">9 & 10</button></div></div>
+<div class="question"><label>4. Which bike is on her favourites list?</label><div class="quiz-options"><button onclick="quiz(this,3,false)">RX100</button><button onclick="quiz(this,3,true)">MT-15</button><button onclick="quiz(this,3,false)">Scooty</button></div></div>
+<div class="progress"><span id="bar"></span></div><p class="center" id="score">Answered: 0 / 4</p><div class="answer hidden center" id="quizEnd"></div></section>
+
+<section class="section" id="year"><span class="tag">10 · YOUR YEAR IN LITTLE MOMENTS</span><h2>Let's save your favourite memories ✨</h2><p>Vaisika, this part is for you. Fill it in when you open the website. You can download your answers as a little memory note.</p>
+<div class="question"><label>What was your most beautiful moment this year?</label><textarea id="qMoment" placeholder="Write your favourite memory..."></textarea></div>
+<div class="question"><label>What was the best thing that happened to you this year?</label><textarea id="qBest" placeholder="Tell your story..."></textarea></div>
+<div class="question"><label>Who made you smile the most this year?</label><input id="qPerson" placeholder="A name or names..."></div>
+<div class="question"><label>What is one thing you are proud of?</label><textarea id="qProud" placeholder="Something you achieved or learned..."></textarea></div>
+<div class="question"><label>What do you want to happen next year?</label><textarea id="qNext" placeholder="Your hopes and dreams..."></textarea></div>
+<div class="question"><label>How much do you love your bestie Lakshuu? 😂💗</label><input id="qLakshuu" placeholder="No pressure… but choose wisely 😂"></div>
+<button class="btn" onclick="downloadAnswers()">Save my answers ♡</button><p class="small">Your answers are not sent anywhere. This button downloads them to your device.</p></section>
+
+<section class="section" id="surprise"><span class="tag">11 · SECRET SURPRISE ROOM</span><h2>Wait… one more thing! 🎁</h2><p class="center">Tap the gift. Don't peek before it's ready!</p><div class="center"><button class="envelope" onclick="document.getElementById('gift').classList.toggle('hidden')">🎁</button></div>
+<div class="answer center hidden" id="gift"><h2 style="font-size:2rem">SURPRISEEEE! 🎉</h2><p>Vaisika, if this website could give you one real gift, it would be a year full of happiness, good health, confidence, lovely people, unforgettable adventures and dreams coming true.</p><p>May you get your dream rides, enjoy your favourite food, make beautiful memories with your favourite people and always find reasons to smile.</p><div style="font-size:30px">💙 🚙 🏍️ 🍛 🎂 🌷</div></div></section>
+
+<section class="section center"><span class="tag">12 · THE FINAL PAGE</span><h2>One last thing, birthday girl…</h2><p class="lead">You are not just a name on a birthday page. You're a whole collection of memories, favourite things, people you love, dreams you're chasing and moments still waiting to happen.</p><button class="btn" onclick="document.getElementById('finalWish').classList.toggle('hidden')">Open the final birthday wish 💗</button><div class="answer hidden" id="finalWish"><h2>HAPPY BIRTHDAY, VAISIKA!</h2><p>Keep smiling. Keep dreaming. Keep being you. And whenever you look back at this little website, remember that someone took time to make a whole tiny world just to celebrate you.</p><p><b>With friendship, Lakshuu 🎀</b></p><div style="font-size:26px">🎀 🌸 💙 ✨ 🎂 🦋</div></div></section>
+</main>
+<footer>Made with care, pink pages, blue dreams & a whole lot of friendship ♡<br><b>From Lakshuu, for Vaisika.</b></footer>
+<script>
+const letters={
+bday:"Dear Vaisika,<br><br>Happy Birthday! I hope today reminds you how special you are to the people who care about you. Three years of friendship have given us so many little chapters — laughs, talks, memories and even the occasional silly fight. Thank you for being part of my story and for being there during days when I needed a friend. I hope this new year brings you the happiness you quietly wish for, the courage to chase every dream and countless reasons to smile. Enjoy your day, birthday girl. You deserve all the cake and all the love!<br><br>With friendship, Lakshuu 🎀",
+hard:"Hey Vaisika,<br><br>If today feels heavy, take a breath and remember that one difficult day does not define your whole story. You have made it through so many chapters already. You do not have to have everything figured out right now. Give yourself time, be kind to yourself and remember that the people who care about you want to see you happy. Sending you a little reminder from this page: you matter, your feelings matter and brighter moments can still be ahead. 💗",
+fun:"Hiii birthday girl 😂<br><br>This is your official reminder that we need more random conversations, silly jokes, unexpected laughs and memories that make us say 'remember that day?!' years later. Please keep a little space in your camera roll for future nonsense. Our friendship scrapbook is definitely not finished yet. 🎀",
+conf:"Dear Vaisika,<br><br>Never make yourself smaller to fit into someone else's expectations. You have your own strengths, your own pace and your own kind of sparkle. Be brave enough to try, patient enough to grow and proud of every little step. Your dreams deserve effort, and you deserve to believe in yourself. Keep going, one chapter at a time. ✨",
+thanks:"Thank you, Vaisika.<br><br>Thank you for the memories, the conversations, the laughter and for being there during some of my lowest days. Not every friendship is perfect every single day, but the moments that matter stay with us. I appreciate the place you have in my life, and I hope you know that. This little website is one way of saying thank you. 🫶",
+future:"Dear future us,<br><br>I hope when we look back at this page, we smile at how much life has changed and how many memories we have collected. I hope we have grown, reached goals, travelled, celebrated more birthdays and kept being proud of the people we are becoming. May we always remember the little things that made this friendship special. Here's to the next chapters. 🌷"
+};
+function openLetter(k){const b=document.getElementById('letterBox');b.innerHTML=letters[k];b.classList.add('open');b.scrollIntoView({behavior:'smooth',block:'center'})}
+function preview(input,id){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const el=document.getElementById(id);el.innerHTML='';const im=document.createElement('img');im.src=e.target.result;im.alt='Personal memory';el.appendChild(im)};r.readAsDataURL(f)}
+let answers={};function quiz(btn,n,correct){const parent=btn.parentElement;[...parent.children].forEach(b=>b.disabled=true);btn.style.background=correct?'#e5f4e8':'#ffe1e8';btn.style.borderColor=correct?'#8ab996':'#d98aa4';answers[n]=correct;const count=Object.keys(answers).length;document.getElementById('score').textContent='Answered: '+count+' / 4';document.getElementById('bar').style.width=(count/4*100)+'%';if(count===4){const score=Object.values(answers).filter(Boolean).length;const e=document.getElementById('quizEnd');e.classList.remove('hidden');e.innerHTML='Your score: <b>'+score+'/4</b> 💗<br>'+(score===4?'Bestie expert level unlocked! 🏆':'Awww! Now you know a few more Vaisika facts. Keep learning each other! 🌷')}}
+function downloadAnswers(){const labels=[['Most beautiful moment','qMoment'],['Best thing this year','qBest'],['Who made you smile','qPerson'],['Proud of','qProud'],['Next year wish','qNext'],['How much do you love Lakshuu','qLakshuu']];let out='VAISIKA — MY YEAR IN LITTLE MOMENTS\\n\\n';labels.forEach(([l,id])=>out+=l+':\\n'+(document.getElementById(id).value||'(not answered)')+'\\n\\n');const blob=new Blob([out],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vaisika-birthday-answers.txt';a.click();URL.revokeObjectURL(a.href)}
+</script>
+</body></html>
